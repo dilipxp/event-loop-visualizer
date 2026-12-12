@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event loop visualizer</title>
+  <meta name="description" content="Write JavaScript and watch the event loop run it, one step at a time.">
+  <link rel="icon" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="src/style.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <main>
+    <section class="program" aria-label="Your program">
+      <header>
+        <h1>Ride the event loop</h1>
+        <p>Edit the code, then follow it around the loop.</p>
+      </header>
+
+      <div class="pick">
+        <label for="example">Example</label>
+        <select id="example"></select>
+      </div>
+
+      <div class="editor" id="editor">
+        <div class="paper">
+          <div class="band" id="band" hidden></div>
+          <div class="band peek" id="peek" hidden></div>
+          <pre id="numbers" aria-hidden="true"></pre>
+          <pre id="paint" aria-hidden="true"></pre>
+          <textarea id="code" aria-label="JavaScript code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea>
+        </div>
+      </div>
+      <p class="problem" id="problem" role="alert" hidden></p>
+
+      <div class="output">
+        <div class="output-head">
+          <h2>Console</h2>
+          <button id="click" type="button" disabled>Click me</button>
+        </div>
+        <ol id="console"></ol>
+      </div>
+    </section>
+
+    <section class="map" aria-label="Event loop">
+      <div class="sign">
+        <div id="say" aria-live="polite">
+          <p id="note"></p>
+          <p id="why"></p>
+        </div>
+        <p class="clock"><span id="clock">0</span> ms</p>
+      </div>
+
+      <div class="controls">
+        <button id="restart" type="button">Restart</button>
+        <button id="back" type="button">Back</button>
+        <button id="play" type="button">Play</button>
+        <button id="next" type="button">Next</button>
+        <input id="scrub" type="range" min="0" value="0" aria-label="Step">
+        <output id="count" for="scrub"></output>
+        <label for="speed">Speed</label>
+        <select id="speed" aria-label="Speed">
+          <option value="3200">0.5x</option>
+          <option value="1600" selected>1x</option>
+          <option value="800">2x</option>
+          <option value="300">5x</option>
+        </select>
+      </div>
+
+      <div class="stage" id="stage">
+        <svg id="lines" aria-hidden="true"></svg>
+
+        <section class="lane left" id="lane-tasks">
+          <h2>Task queue <b></b></h2>
+          <p>Timers, clicks and responses that are ready</p>
+          <ol></ol>
+        </section>
+
+        <div class="loop">
+          <svg viewBox="0 0 340 340" aria-hidden="true">
+            <circle class="track" cx="170" cy="170" r="156" />
+            <circle class="stop" cx="34.9" cy="92" r="13" />
+            <circle class="stop" cx="305.1" cy="92" r="13" />
+            <circle class="stop" cx="170" cy="326" r="13" />
+          </svg>
+          <span class="stop-name task">One task</span>
+          <span class="stop-name micro">Every microtask</span>
+          <span class="stop-name render">Paint, if it's time</span>
+          <div class="orbit" id="orbit"><div class="train"><i></i><i></i><i></i></div></div>
+          <section class="stack">
+            <h2>Call stack</h2>
+            <ol id="stack"></ol>
+          </section>
+        </div>
+
+        <section class="lane right" id="lane-micro">
+          <h2>Microtask queue <b></b></h2>
+          <p>Promise callbacks and code after await</p>
+          <ol></ol>
+        </section>
+
+        <section class="lane left" id="lane-waiting">
+          <h2>In the browser <b></b></h2>
+          <p>Timers and requests that are not ready</p>
+          <ol></ol>
+        </section>
+
+        <section class="lane right" id="lane-frames">
+          <h2>Frame callbacks <b></b></h2>
+          <p>Run just before the next paint</p>
+          <ol></ol>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
